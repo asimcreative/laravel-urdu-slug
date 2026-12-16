@@ -1,10 +1,10 @@
 # Laravel Urdu Slug
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/asimcreative/laravel-urdu-slug.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-urdu-slug)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![Tests](https://img.shields.io/badge/tests-114%20passing-00a67d?style=flat-square)](tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
+
+Run the tests with `composer test`.
 
 **Urdu slugs for Laravel.** Transliterate Urdu and mixed Urdu/English titles into clean, readable Latin (Roman Urdu) URL slugs: `پاکستان زندہ باد` becomes `pakistan-zinda-baad`, not `pakstan-znd-bad`.
 
@@ -67,8 +67,11 @@ Every row above is checked by the test suite or was produced by the package as i
 
 ## Installation
 
+Not on Packagist yet, so Composer installs it straight from GitHub.
+
 ```bash
-composer require asimcreative/laravel-urdu-slug
+composer config repositories.laravel-urdu-slug vcs https://github.com/asimcreative/laravel-urdu-slug
+composer require asimcreative/laravel-urdu-slug:^1.0
 ```
 
 The service provider and the `UrduSlug` facade are auto-discovered. To change the defaults, publish the config file:
