@@ -102,11 +102,10 @@ trait HasUrduSlug
         $separator = $this->urduSlugSeparator();
         $column = $this->urduSlugColumn();
 
+        // LIKE wildcards in the slug (the "_" separator) only widen the
+        // match; the exact comparison happens below, in PHP.
         $taken = $this->urduSlugQuery()
-            ->where(static function (Builder $query) use ($column, $slug, $separator): void {
-                $query->where($column, $slug)
-                    ->orWhere($column, 'like', addcslashes($slug.$separator, '%_\\').'%');
-            })
+            ->where($column, 'like', $slug.'%')
             ->pluck($column)
             ->map(static fn ($value): string => (string) $value)
             ->flip();
