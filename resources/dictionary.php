@@ -319,6 +319,12 @@ return [
     'برا' => 'bura',
     'خوبصورت' => 'khubsurat',
     'خوش' => 'khush',
+    'بہتر' => 'behtar',
+    'بہترین' => 'behtareen',
+    'آسان' => 'aasan',
+    'مشکل' => 'mushkil',
+    'ضروری' => 'zaroori',
+    'خاص' => 'khaas',
 
     // People and everyday life
     'انسان' => 'insan',
