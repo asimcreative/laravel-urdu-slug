@@ -102,7 +102,7 @@ class HasUrduSlugTest extends TestCase
         $post = Post::create(['title' => 'گوادر']);
         $post->update(['title' => 'گوادر کی بندرگاہ', 'slug' => null]);
 
-        $this->assertSame('gwadar-ki-bndrgah', $post->fresh()->slug);
+        $this->assertSame('gwadar-ki-bandargah', $post->fresh()->slug);
     }
 
     public function test_empty_titles_use_the_fallback(): void

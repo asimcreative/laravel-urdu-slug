@@ -19,7 +19,7 @@ class SlugTest extends TestCase
     {
         return [
             'readme example' => ['پاکستان زندہ باد', 'pakistan-zinda-baad'],
-            'news headline' => ['کراچی میں بارش، شہر کی سڑکیں زیر آب', 'karachi-mein-barish-shehar-ki-srkein-zir-aab'],
+            'news headline' => ['کراچی میں بارش، شہر کی سڑکیں زیر آب', 'karachi-mein-barish-shehar-ki-sarakein-zir-aab'],
             'mixed urdu and english' => ['Laravel 13 اور PHP 8.4 کی نئی خبریں', 'laravel-13-aur-php-84-ki-nayi-khabrein'],
             'urdu digits' => ['یوم آزادی ۱۴ اگست ۱۹۴۷', 'youm-azadi-14-august-1947'],
             'question mark and full stop' => ['کیا آپ جانتے ہیں؟', 'kya-aap-jante-hain'],
