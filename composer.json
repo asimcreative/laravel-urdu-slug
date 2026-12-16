@@ -1,0 +1,67 @@
+{
+    "name": "asimcreative/laravel-urdu-slug",
+    "description": "Urdu slugs for Laravel: transliterate Urdu and mixed Urdu/English titles into clean, readable Latin URL slugs (پاکستان زندہ باد becomes pakistan-zinda-baad), with a Str macro, a model trait for unique slugs and a configurable word list.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "urdu",
+        "slug",
+        "transliteration",
+        "roman-urdu",
+        "seo",
+        "eloquent",
+        "pakistan"
+    ],
+    "homepage": "https://github.com/asimcreative/laravel-urdu-slug",
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/asimcreative/laravel-urdu-slug/issues",
+        "source": "https://github.com/asimcreative/laravel-urdu-slug"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-mbstring": "*",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AsimCreative\\UrduSlug\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimCreative\\UrduSlug\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AsimCreative\\UrduSlug\\UrduSlugServiceProvider"
+            ],
+            "aliases": {
+                "UrduSlug": "AsimCreative\\UrduSlug\\Facades\\UrduSlug"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
