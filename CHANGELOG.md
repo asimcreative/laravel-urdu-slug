@@ -4,6 +4,14 @@ All notable changes to `asimcreative/laravel-urdu-slug` are documented in this f
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Changed
+
+- README: install instructions now add the GitHub repository as a Composer VCS repository first, because the package is not on Packagist yet.
+- README: removed the Packagist version badge, which showed "not found".
+- README: replaced the static "tests passing" badge with a line on how to run the tests.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
