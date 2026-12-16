@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to `asimcreative/laravel-urdu-slug` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+### Added
+
+- Urdu to Latin (Roman Urdu) transliterator with a full letter table, position rules for ا، و، ی، ہ، ع and ئ, vowel marks, shadda, tanween, khari zabar and izafat.
+- Normaliser for Arabic look-alike letters, decomposed letters, presentation forms and invisible joiners.
+- Built-in word list of 400+ common words, Pakistani provinces and cities, months, days, names and headline vocabulary, with phrase matching and suffix lookups.
+- `Slugger` service with configurable separator and word-safe maximum length.
+- `Str::urduSlug()`, `Str::transliterateUrdu()`, matching Stringable macros, the `UrduSlug` facade and the `urdu_slug()` helper.
+- `HasUrduSlug` Eloquent trait: unique numbered slugs, scope columns, soft-delete awareness, optional rebuild on update, cleaned manual slugs, fallback slug, `findBySlug()` and `findBySlugOrFail()`.
+- Publishable config for your own words, letter overrides and defaults.
+- Support for Laravel 12 and 13 on PHP 8.2+.
