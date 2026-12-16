@@ -27,7 +27,7 @@ final class Transliterator
      * @var array<string, string>
      */
     private const SUFFIXES = [
-        'یوں' => 'yon',
+        'یوں' => 'iyon',
         'وں' => 'on',
         'یں' => 'ein',
         'ی' => 'i',
@@ -35,25 +35,83 @@ final class Transliterator
     ];
 
     /** @var array<string, string> */
-    private array $words;
+    private array $words = [];
+
+    /** @var array<string, string> */
+    private array $phrases = [];
+
+    private ?string $phrasePattern = null;
 
     /**
-     * @param  array<string, string>  $words  Whole-word spellings, Urdu => Latin. Checked before the letter rules.
+     * @param  array<string, string>  $words  Whole-word (or phrase) spellings, Urdu => Latin. Checked before the letter rules.
      * @param  array<string, string>  $letters  Fixed overrides for single letters, Urdu => Latin.
      */
     public function __construct(array $words = [], private readonly array $letters = [])
     {
-        $this->words = [];
-
         foreach ($words as $urdu => $latin) {
-            $this->words[self::stripMarks(Normalizer::normalize((string) $urdu))] = (string) $latin;
+            $key = trim((string) preg_replace('/\s+/u', ' ', self::stripMarks(Normalizer::normalize((string) $urdu))));
+
+            if ($key === '') {
+                continue;
+            }
+
+            if (str_contains($key, ' ')) {
+                $this->phrases[$key] = (string) $latin;
+            } else {
+                $this->words[$key] = (string) $latin;
+            }
         }
+
+        if ($this->phrases !== []) {
+            $keys = array_keys($this->phrases);
+            usort($keys, static fn (string $a, string $b): int => mb_strlen($b) <=> mb_strlen($a));
+
+            $alternatives = implode('|', array_map(
+                static fn (string $key): string => str_replace(' ', '\\s+', preg_quote($key, '/')),
+                $keys,
+            ));
+
+            $this->phrasePattern = '/(?<![\x{0620}-\x{06D3}])(?:'.$alternatives.')(?![\x{0620}-\x{06D3}])/u';
+        }
+    }
+
+    /**
+     * A transliterator with the built-in word list plus your own words.
+     *
+     * @param  array<string, string>  $words  Your words; they win over the built-in list.
+     * @param  array<string, string>  $letters
+     */
+    public static function make(array $words = [], bool $dictionary = true, array $letters = []): self
+    {
+        $builtIn = $dictionary ? self::dictionary() : [];
+
+        return new self(array_merge($builtIn, $words), $letters);
+    }
+
+    /**
+     * The built-in word list.
+     *
+     * @return array<string, string>
+     */
+    public static function dictionary(): array
+    {
+        static $words;
+
+        return $words ??= require dirname(__DIR__).'/resources/dictionary.php';
     }
 
     public function transliterate(string $text): string
     {
         $text = Normalizer::normalize($text);
         $text = strtr($text, CharacterMap::DIGITS + CharacterMap::PUNCTUATION);
+
+        if ($this->phrasePattern !== null) {
+            $text = (string) preg_replace_callback(
+                $this->phrasePattern,
+                fn (array $match): string => $this->phrases[preg_replace('/\s+/u', ' ', $match[0])] ?? $match[0],
+                $text,
+            );
+        }
 
         return (string) preg_replace_callback(
             self::WORD_PATTERN,
@@ -73,19 +131,51 @@ final class Transliterator
             return '';
         }
 
+        $found = $this->lookup($bare);
+
+        if ($found === null) {
+            return $this->spell($word);
+        }
+
+        // Izafat written with a zer on the last letter: وزیرِ اعظم = wazir-e azam.
+        if (preg_match('/\x{0650}[\x{0651}\x{0652}]*$/u', $word) === 1 && ! str_ends_with($found, '-e')) {
+            $found .= '-e';
+        }
+
+        return $found;
+    }
+
+    /**
+     * Find a word in the word list, directly or as stem + common ending.
+     */
+    private function lookup(string $bare): ?string
+    {
         if (isset($this->words[$bare])) {
             return $this->words[$bare];
         }
 
+        // Izafat written with he-hamza: نظریۂ = nazriya-e.
+        if (str_ends_with($bare, 'ۂ')) {
+            $stem = mb_substr($bare, 0, -1).'ہ';
+
+            if (isset($this->words[$stem])) {
+                return $this->words[$stem].'-e';
+            }
+        }
+
         foreach (self::SUFFIXES as $suffix => $latin) {
+            if (! str_ends_with($bare, $suffix)) {
+                continue;
+            }
+
             $stem = mb_substr($bare, 0, -mb_strlen($suffix));
 
-            if ($stem !== '' && mb_strlen($stem) > 1 && str_ends_with($bare, $suffix) && isset($this->words[$stem])) {
+            if (mb_strlen($stem) > 1 && isset($this->words[$stem])) {
                 return $this->words[$stem].$latin;
             }
         }
 
-        return $this->spell($word);
+        return null;
     }
 
     /**
