@@ -1,13 +1,12 @@
-# Laravel Urdu Slug
+# Laravel Urdu Slug: Roman Urdu URL slugs from Urdu titles
 
-[![CI](https://github.com/asimcreative/laravel-urdu-slug/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-urdu-slug/actions/workflows/ci.yml)
-[![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-urdu-slug.svg)](https://packagist.org/packages/asimcreative/laravel-urdu-slug)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-urdu-slug.svg)](https://packagist.org/packages/asimcreative/laravel-urdu-slug)
-[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
-[![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
+Laravel Urdu Slug is a free, open-source package for Laravel 12 and 13 that transliterates Urdu and mixed Urdu/English titles into clean, readable Roman Urdu URL slugs: `پاکستان زندہ باد` becomes `pakistan-zinda-baad`, not `pakstan-znd-bad`. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-**Urdu slugs for Laravel.** Transliterate Urdu and mixed Urdu/English titles into clean, readable Latin (Roman Urdu) URL slugs: `پاکستان زندہ باد` becomes `pakistan-zinda-baad`, not `pakstan-znd-bad`.
+[![CI](https://github.com/asimcreative/laravel-urdu-slug/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-urdu-slug/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-urdu-slug.svg)](https://packagist.org/packages/asimcreative/laravel-urdu-slug) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-urdu-slug.svg)](https://packagist.org/packages/asimcreative/laravel-urdu-slug) [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net) [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
+
+```bash
+composer require asimcreative/laravel-urdu-slug
+```
 
 Laravel's `Str::slug()` turns Urdu into vowel-less strings, because Urdu does not write most short vowels. This package uses a careful letter mapping with position rules, a built-in list of 400+ common words, Pakistani cities and names, and your own word overrides, so your Urdu blog, news site or shop gets URLs people can read and search engines can show.
 
@@ -245,22 +244,36 @@ The letter rules give a readable skeleton, but they cannot know unwritten short 
 
 ## FAQ
 
-**Why not just use `Str::slug()`?**
+### Is Laravel Urdu Slug free?
+
+Yes. It is open source under the MIT License and installs from Packagist with `composer require asimcreative/laravel-urdu-slug`.
+
+### Which Laravel and PHP versions are supported?
+
+Laravel 12 and 13 on PHP 8.2 or newer with `mbstring` (`intl` is optional). CI runs the tests on PHP 8.2, 8.3 and 8.4 with Laravel 12, on PHP 8.3 and 8.4 with Laravel 13, and once with the lowest allowed dependency versions.
+
+### Why not just use `Str::slug()`?
+
 It has no idea about Urdu: it drops the vowels Urdu leaves unwritten, maps `ی` to `y` everywhere and `ج` to `g` in some cases. `پاکستان زندہ باد` becomes `pakstan-znd-bad`.
 
-**Why not keep Urdu in the URL?**
+### Why not keep Urdu in the URL?
+
 You can, but Urdu URLs are percent-encoded when copied (`%D9%BE%D8%A7...`), break in some email clients and chat apps, and are hard to type. Roman Urdu slugs are what people search with and share.
 
-**Which spelling system is used?**
+### Which spelling system is used?
+
 The one people type in Pakistan (Roman Urdu), not an academic scheme. `ش` is `sh`, `خ` is `kh`, and `ث س ص` are all `s`. Where Roman Urdu has more than one spelling (`bohat` / `bahut`), the list uses the most common one in Pakistani media. Override any word in config.
 
-**Will changing the word list change my existing slugs?**
+### Will changing the word list change my existing slugs?
+
 No. Slugs are stored when a model is created and are not rebuilt on update unless you turn `$urduSlugOnUpdate` on.
 
-**Does it handle Arabic, Persian or Sindhi text?**
+### Does it handle Arabic, Persian or Sindhi text?
+
 It normalises Arabic and Persian letters to their Urdu forms, so most Persian titles come out readable too. The rules and word list are tuned for Urdu.
 
-**Is it fast?**
+### Is it fast?
+
 It is plain string work with no database or network calls. The word list is loaded once per process.
 
 ## Testing
