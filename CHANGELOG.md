@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-urdu-slug` are documented in this f
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- With a max length set, a numbered slug that had to be shortened to fit (for example `karachi_pakistan_ka` becoming `karachi_pakistan_2`) was not checked against existing rows and could duplicate another row's slug. Such candidates are now looked up in the table before they are used.
+
 ## 1.0.1 - 2026-12-16
 
 ### Changed

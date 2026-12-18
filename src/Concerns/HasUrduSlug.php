@@ -123,7 +123,13 @@ trait HasUrduSlug
                 : $slug;
             $candidate = $base.$suffix;
 
-            if (! $taken->has($candidate)) {
+            // A candidate shortened to fit the max length may no longer
+            // start with $slug, so the rows loaded above do not cover it.
+            $isTaken = str_starts_with($candidate, $slug)
+                ? $taken->has($candidate)
+                : $this->urduSlugQuery()->where($column, $candidate)->exists();
+
+            if (! $isTaken) {
                 return $candidate;
             }
         }

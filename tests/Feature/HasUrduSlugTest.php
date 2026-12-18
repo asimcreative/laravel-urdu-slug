@@ -143,6 +143,20 @@ class HasUrduSlugTest extends TestCase
         $this->assertLessThanOrEqual(20, strlen($second->slug));
     }
 
+    public function test_a_shortened_numbered_slug_is_checked_against_existing_rows(): void
+    {
+        // Shortening for the suffix turns "karachi_pakistan_ka" into
+        // "karachi_pakistan_2", which does not start with the original slug,
+        // so it must still be checked against the table.
+        $existing = CustomPost::create(['title' => 'x', 'slug' => 'karachi_pakistan_2']);
+        CustomPost::create(['title' => 'کراچی', 'subtitle' => 'پاکستان کا سب سے بڑا شہر']);
+        $third = CustomPost::create(['title' => 'کراچی', 'subtitle' => 'پاکستان کا سب سے بڑا شہر']);
+
+        $this->assertSame('karachi_pakistan_2', $existing->slug);
+        $this->assertSame('karachi_pakistan_3', $third->slug);
+        $this->assertSame(1, CustomPost::where('slug', 'karachi_pakistan_2')->count());
+    }
+
     public function test_slugs_are_unique_per_scope(): void
     {
         $one = CustomPost::create(['title' => 'سکھر', 'site_id' => 1]);
