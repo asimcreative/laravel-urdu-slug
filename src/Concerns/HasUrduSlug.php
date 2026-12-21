@@ -42,13 +42,12 @@ trait HasUrduSlug
         $column = $this->urduSlugColumn();
         $current = (string) $this->getAttribute($column);
 
-        // A slug typed in by hand is kept, but cleaned and made unique.
+        // A slug typed in by hand is kept, but cleaned and made unique. One with
+        // no usable characters (only symbols or emoji) counts as empty.
         if ($current !== '' && $this->isDirty($column)) {
-            $this->setAttribute($column, $this->uniqueUrduSlug($this->urduSlugger()->slug(
-                $current,
-                $this->urduSlugSeparator(),
-                $this->urduSlugMaxLength(),
-            )));
+            $clean = $this->urduSlugger()->slug($current, $this->urduSlugSeparator(), $this->urduSlugMaxLength());
+
+            $this->setAttribute($column, $clean === '' ? $this->buildUrduSlug() : $this->uniqueUrduSlug($clean));
 
             return;
         }
