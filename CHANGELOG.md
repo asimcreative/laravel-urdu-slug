@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - With a max length set, a numbered slug that had to be shortened to fit (for example `karachi_pakistan_ka` becoming `karachi_pakistan_2`) was not checked against existing rows and could duplicate another row's slug. Such candidates are now looked up in the table before they are used.
 - A slug set by hand that has no usable characters (only emoji or symbols) is now built from the title. Before, the row was saved with an empty slug, and the next one with `-2`.
+- Changing a scope column (`$urduSlugScope`), such as moving a post to another site, now checks the slug in the new scope. Before, the row kept its slug even when another row there already had it, which gave a duplicate or a unique index error.
 
 ## 1.0.1 - 2026-12-16
 

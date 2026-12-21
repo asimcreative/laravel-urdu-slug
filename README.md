@@ -160,6 +160,7 @@ What the trait does when a model is saved:
 | You set the slug yourself | Kept, but cleaned (`My Post!` becomes `my-post`, Urdu is transliterated) and made unique. A slug of only symbols or emoji counts as empty |
 | Title changes on update | Slug stays the same (links keep working), unless `$urduSlugOnUpdate = true` |
 | You set the slug to `null` | Rebuilt from the current title |
+| The row moves to another scope (`site_id` changes) | Kept, unless another row there already uses it; then it gets a number |
 | Title gives an empty slug (only emoji, say) | The `fallback` from config: `untitled`, `untitled-2` ... |
 | Another row was soft-deleted with that slug | Still counted as taken, so restoring it never clashes |
 

@@ -53,6 +53,13 @@ trait HasUrduSlug
         }
 
         if ($current !== '' && ! ($this->urduSlugOnUpdate() && $this->isDirty($this->urduSlugSourceColumns()))) {
+            $scope = $this->urduSlugScopeColumns();
+
+            // Moved to another site, category ...: the slug may be in use there.
+            if ($scope !== [] && $this->isDirty($scope)) {
+                $this->setAttribute($column, $this->uniqueUrduSlug($current));
+            }
+
             return;
         }
 
