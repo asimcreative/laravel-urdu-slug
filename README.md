@@ -157,7 +157,7 @@ What the trait does when a model is saved:
 | Situation | Result |
 | :--- | :--- |
 | Slug is empty | Built from the title and made unique |
-| You set the slug yourself | Kept, but cleaned (`My Post!` becomes `my-post`, Urdu is transliterated) and made unique |
+| You set the slug yourself | Kept, but cleaned (`My Post!` becomes `my-post`, Urdu is transliterated) and made unique. A slug of only symbols or emoji counts as empty |
 | Title changes on update | Slug stays the same (links keep working), unless `$urduSlugOnUpdate = true` |
 | You set the slug to `null` | Rebuilt from the current title |
 | Title gives an empty slug (only emoji, say) | The `fallback` from config: `untitled`, `untitled-2` ... |
@@ -283,7 +283,7 @@ composer install
 composer test
 ```
 
-114 tests cover the letter table, normalisation, position rules, vowel marks, izafat, phrases, suffixes, the macros, config options and the model trait (numbering, scopes, soft deletes, manual slugs, fallbacks).
+The tests cover the letter table, normalisation, position rules, vowel marks, izafat, phrases, suffixes, the macros, config options and the model trait (numbering, scopes, soft deletes, manual slugs, fallbacks).
 
 ## Related
 

@@ -97,6 +97,16 @@ class HasUrduSlugTest extends TestCase
         $this->assertSame('hunza', $post->slug);
     }
 
+    public function test_a_hand_written_slug_without_usable_characters_is_built_from_the_title(): void
+    {
+        $this->assertSame('murree', Post::create(['title' => 'مری', 'slug' => '🎉'])->slug);
+        $this->assertSame('murree-2', Post::create(['title' => 'مری', 'slug' => '---'])->slug);
+
+        $post = Post::create(['title' => 'ہنزہ']);
+        $post->update(['slug' => '؟؟']);
+        $this->assertSame('hunza', $post->fresh()->slug);
+    }
+
     public function test_clearing_the_slug_rebuilds_it(): void
     {
         $post = Post::create(['title' => 'گوادر']);
