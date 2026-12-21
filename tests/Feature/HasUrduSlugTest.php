@@ -178,6 +178,19 @@ class HasUrduSlugTest extends TestCase
         $this->assertSame('sukkur_2', $three->slug);
     }
 
+    public function test_a_row_moved_to_another_scope_stays_unique_there(): void
+    {
+        CustomPost::create(['title' => 'سکھر', 'site_id' => 1]);
+        $moved = CustomPost::create(['title' => 'سکھر', 'site_id' => 2]);
+        $free = CustomPost::create(['title' => 'مری', 'site_id' => 2]);
+
+        $moved->update(['site_id' => 1]);
+        $free->update(['site_id' => 1]);
+
+        $this->assertSame('sukkur_2', $moved->fresh()->slug);
+        $this->assertSame('murree', $free->fresh()->slug, 'a slug that is free in the new scope does not change');
+    }
+
     public function test_slug_follows_the_title_when_enabled(): void
     {
         $post = CustomPost::create(['title' => 'مری']);
