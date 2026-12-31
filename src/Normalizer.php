@@ -58,6 +58,8 @@ final class Normalizer
      */
     private const INVISIBLE = [
         "\u{0640}", // tatweel (kashida)
+        "\u{00AD}", // soft hyphen
+        "\u{2060}", // word joiner
         "\u{200B}", // zero width space
         "\u{200C}", // zero width non-joiner
         "\u{200D}", // zero width joiner

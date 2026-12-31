@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-urdu-slug` are documented in this f
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A soft hyphen (U+00AD) or word joiner (U+2060) left inside an Urdu word by copy and paste split it in two, so the word list missed it and the slug was wrong. Both are now removed with the other invisible characters.
+
 ## 1.0.2 - 2026-12-21
 
 ### Fixed

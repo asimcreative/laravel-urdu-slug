@@ -49,6 +49,13 @@ class NormalizerTest extends TestCase
         $this->assertSame('پاکستان', Normalizer::normalize($text));
     }
 
+    public function test_soft_hyphen_and_word_joiner_do_not_split_a_word(): void
+    {
+        // Left behind by copying from web pages and word processors.
+        $this->assertSame('پاکستان', Normalizer::normalize("پاک\u{00AD}ستان"));
+        $this->assertSame('پاکستان', Normalizer::normalize("\u{2060}پاکس\u{2060}تان"));
+    }
+
     public function test_presentation_forms_become_base_letters(): void
     {
         if (! class_exists(\Normalizer::class)) {

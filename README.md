@@ -224,7 +224,7 @@ Words are matched after normalisation and without vowel marks, so one entry cove
 
 ## How the transliteration works
 
-1. **Normalise.** Arabic look-alikes become Urdu letters (`ي` to `ی`, `ك` to `ک`, `ه` to `ہ`), decomposed letters are joined (`ا` + madda to `آ`), and tatweel, zero-width joiners and direction marks are removed. Urdu digits become `0-9`; `،` `۔` `؟` become `, . ?`.
+1. **Normalise.** Arabic look-alikes become Urdu letters (`ي` to `ی`, `ك` to `ک`, `ه` to `ہ`), decomposed letters are joined (`ا` + madda to `آ`), and tatweel, zero-width joiners, soft hyphens and direction marks are removed. Urdu digits become `0-9`; `،` `۔` `؟` become `, . ?`.
 2. **Phrases.** Multi-word entries such as `اسلام آباد` (`islamabad`) and `ڈیرہ غازی خان` are replaced first, whole words only.
 3. **Words.** Each Urdu word is looked up in your words and the built-in list. If it is not there, common endings are tried on the stem: `پاکستانی` = `pakistan` + `i`, `کتابوں` = `kitab` + `on`, `کتابیں` = `kitab` + `ein`.
 4. **Letters.** Unknown words are spelled letter by letter. Letters that can be a vowel or a consonant follow position rules:
